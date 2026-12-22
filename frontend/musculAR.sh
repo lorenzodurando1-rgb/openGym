@@ -48,5 +48,10 @@ else{document.getElementById('mx-err').textContent='Usuario o contraseña incorr
 })();
 JS
 sed -i 's#</body>#<script src="./gate.js"></script></body>#' index.html
+# Ejercicios extra de MoveKit (CC BY 4.0): solo datos, sin videos
+sed -i "s/if (e.textSource !== 'exercisedb') {/if (e.textSource !== 'exercisedb' \&\& e.textSource !== 'movekit') {/" ../scripts/catalogue/validate.mjs
+node movekit.mjs
+sed -i 's#</span></a>, gymvisual.com.#</span></a>, gymvisual.com. Ejercicios extra: datos de <a href="https://movekit.com" target="_blank" rel="noopener"><span>MoveKit</span></a>, licencia CC BY 4.0.#' src/views/Settings.jsx
+node ../scripts/catalogue/build.mjs
 VITE_DEMO=1 npx vite build
 node ../scripts/catalogue/stage-media.mjs dist
