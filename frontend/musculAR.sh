@@ -52,10 +52,13 @@ sed -i 's#</body>#<script src="./gate.js"></script></body>#' index.html
 sed -i "s/if (e.textSource !== 'exercisedb') {/if (e.textSource !== 'exercisedb' \&\& e.textSource !== 'movekit') {/" ../scripts/catalogue/validate.mjs
 node movekit.mjs
 node mejoras.mjs repetidos
-sed -i 's#</span></a>, gymvisual.com.#</span></a>, gymvisual.com. Ejercicios extra: datos de <a href="https://movekit.com" target="_blank" rel="noopener"><span>MoveKit</span></a>, licencia CC BY 4.0. Fotos extra: free-exercise-db, dominio público.#' src/views/Settings.jsx
+sed -i 's#</span></a>, gymvisual.com.#</span></a>, gymvisual.com. Ejercicios extra: datos de <a href="https://movekit.com" target="_blank" rel="noopener"><span>MoveKit</span></a>, licencia CC BY 4.0. Fotos extra: free-exercise-db, dominio público. Animaciones 3D: free-exercise-3d (CC0).#' src/views/Settings.jsx
 node ../scripts/catalogue/build.mjs
+node fluidas.mjs equipo
 VITE_DEMO=1 npx vite build
 node ../scripts/catalogue/stage-media.mjs dist
 # Fotos libres para ejercicios sin animación
 npm i --prefix /tmp/ff --no-audit --no-fund @ffmpeg-installer/linux-x64@4.1.0
 FFMPEG=/tmp/ff/node_modules/@ffmpeg-installer/linux-x64/ffmpeg node mejoras.mjs fotos dist
+# Animaciones 3D fluidas de dominio público
+FFMPEG=/tmp/ff/node_modules/@ffmpeg-installer/linux-x64/ffmpeg node fluidas.mjs dist
