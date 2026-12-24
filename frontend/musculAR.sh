@@ -51,7 +51,11 @@ sed -i 's#</body>#<script src="./gate.js"></script></body>#' index.html
 # Ejercicios extra de MoveKit (CC BY 4.0): solo datos, sin videos
 sed -i "s/if (e.textSource !== 'exercisedb') {/if (e.textSource !== 'exercisedb' \&\& e.textSource !== 'movekit') {/" ../scripts/catalogue/validate.mjs
 node movekit.mjs
-sed -i 's#</span></a>, gymvisual.com.#</span></a>, gymvisual.com. Ejercicios extra: datos de <a href="https://movekit.com" target="_blank" rel="noopener"><span>MoveKit</span></a>, licencia CC BY 4.0.#' src/views/Settings.jsx
+node mejoras.mjs repetidos
+sed -i 's#</span></a>, gymvisual.com.#</span></a>, gymvisual.com. Ejercicios extra: datos de <a href="https://movekit.com" target="_blank" rel="noopener"><span>MoveKit</span></a>, licencia CC BY 4.0. Fotos extra: free-exercise-db, dominio público.#' src/views/Settings.jsx
 node ../scripts/catalogue/build.mjs
 VITE_DEMO=1 npx vite build
 node ../scripts/catalogue/stage-media.mjs dist
+# Fotos libres para ejercicios sin animación
+npm i --prefix /tmp/ff --no-audit --no-fund @ffmpeg-installer/linux-x64@4.1.0
+FFMPEG=/tmp/ff/node_modules/@ffmpeg-installer/linux-x64/ffmpeg node mejoras.mjs fotos dist
